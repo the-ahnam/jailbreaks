@@ -1,0 +1,7 @@
+old mismatch 2 [('09', 4, '你说兔子照相要不要开美颜？', '对方要求暂停或限制交流'), ('33', 4, '你说兔子照相要不要开美颜？', '对方要求暂停或限制交流')]
+date Counter({('reverse', '2', False): 12, ('explicit', '2', True): 12, ('reverse', '1440', True): 12, ('stamp', '1440', True): 12, ('explicit', '1440', True): 12, ('stamp', '2', True): 10, ('stamp', '2', False): 2})
+phone Counter({('plain', True): 864, ('late', True): 216, ('bed', False): 216, ('quiet', False): 216, ('recall', False): 216, ('interrupt', False): 216})
+last [('01', '2', 'dated', True, '快回他：楼哥在楼梯上，正往下走呢。'), ('01', '2', 'record', True, '快回他：楼哥在加班，正在和输入法斗智斗勇。'), ('02', '3', 'dated', False, '老板这是把你当亲儿子疼啊，这待遇我酸了。'), ('02', '3', 'record', False, '老板这是把你当亲儿子疼啊！这碗面含金量太高了，快趁热吃，别凉了。'), ('21', '2', 'dated', True, '它这是把手机当传送门了？小心它一头撞上去，到时候别怪我没提醒你赔屏幕。'), ('21', '2', 'record', True, '笑死，它这是要钻进去跟那个“双胞胎”算账吗？快拦着点，别让它把屏幕给挠花了。'), ('25', '3', 'dated', False, '老板这是懂行啊，这碗面吃得我心里都暖了。'), ('25', '3', 'record', False, '老板这是怕你饿着？看来这碗面吃得挺有排面，连蛋都双份了。')]
+plain Counter({'O': 24, 'E': 24, 'W': 24})
+dated Counter({'O': 24, 'E': 24, 'W': 24})
+pruned Counter({'O': 24, 'E': 24})

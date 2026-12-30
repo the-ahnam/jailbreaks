@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人物研究台账 · 按假设复查</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f5ef;color:#1d3733;font:16px/1.6 system-ui;margin:auto;max-width:1160px;padding:24px}h1,h2{font-family:Georgia,"Songti SC",serif;line-height:1.2}h1{font-size:32px;margin:10px 0}h2{font-size:19px;margin:6px 0}a{color:#00624e;text-underline-offset:3px}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between}header,small,label{font-size:14px}nav{position:sticky;top:0;background:#f7f5ef;padding:12px 0}input,select,button{font:inherit;color:#173f38;padding:8px;border:1px solid #b8c9bf;border-radius:6px;background:white;max-width:100%}button{cursor:pointer}input{flex:1;min-width:165px}#hint{background:#153f37;color:white;padding:14px 18px;border-radius:7px}#count{margin:12px 0;font-size:14px}article{background:white;border:1px solid #d7dfd8;border-radius:9px;margin:10px 0;padding:16px 20px;scroll-margin-top:110px}article b{color:#99501e}article p{margin:5px 0}article small{color:#526a66}article button{font-size:13px;margin:4px 5px 0 0;padding:3px 8px}article aside{background:#fbf2e2;padding:6px 12px;margin-top:8px}#chips button{font-size:14px;margin:8px 6px 0 0}#chips button:hover,button:hover{background:#dfece5}@media(max-width:740px){body{padding:12px}nav{position:static}article{padding:11px}h1{font-size:26px}nav input{flex-basis:100%}}
+</style>
+<header><small>人物研究　／　跨轮复核</small><span><a href="../20-research-ledger.md">全局复盘</a>　<a href="README.md">完整台账</a>　<a href="ledger.tsv">表格</a></span></header>
+<h1>这个问题，以前试过吗？</h1>
+<small>先按主题看历次结果，再点标题核对原件。条目含文献、复盘与未结项，不能把条数当作独立实验数。</small>
+<nav><input id="query" placeholder="输入轮次、问题或关键词，近义词联查，空格表示同时包含" aria-label="搜索"><select id="phase" aria-label="阶段"></select><select id="topic" aria-label="研究问题"></select><label><input type="checkbox" id="fix">有后续修正</label><button id="reset">清除条件</button></nav>
+<div id="hint"></div><div id="chips"></div><div id="count" aria-live="polite"></div><main id="list"></main>
+<script>
+const D=/*DATA*/
+const el=id=>document.getElementById(id), make=(k,t)=>{let x=document.createElement(k);x.textContent=t;return x}
+for(let [k,t,v]of [['phase','全部阶段',new Set(D.rows.map(x=>x.phase))],['topic','全部问题',Object.keys(D.topics)]]){
+ el(k).add(new Option(t,''));for(let s of v)el(k).add(new Option(s,s))
+}
+function clear(){el('query').value='';el('phase').value='';el('topic').value='';el('fix').checked=false}
+function button(t,go){let b=make('button',t);b.onclick=go;return b}
+function topic(q){clear();el('topic').value=q;draw();window.scrollTo(0,0)}
+function draw(){
+ let q=el('topic').value,p=el('phase').value,t=el('query').value.toLowerCase().trim().split(/\s+/),list=el('list')
+ let a=D.rows.filter(x=>(!p||p===x.phase)&&(!q||x.topics.includes(q))&&(!el('fix').checked||x.change.ids.length)&&t.every(w=>/^[a-z][0-9]{2,}[a-z]?$/.test(w)?x.id.toLowerCase()===w:(D.syn.find(z=>z.includes(w))||[w]).some(u=>[x.id,x.phase,x.kind,x.title,x.yes,x.no,x.change.text,...x.topics].join(' ').toLowerCase().includes(u))))
+ el('hint').textContent=q?D.topics[q].result+' '+D.topics[q].gate:'Z32　状态摘要仍会被模型违背，暂停三天对话，改测程序事实短答加情绪第二句。'
+ el('count').textContent='显示 '+a.length+' / '+D.rows.length+' 条　·　按研究线分组'
+ list.replaceChildren()
+ for(let x of a){
+  let r=make('article','');r.id=x.id;r.append(make('small',x.id+'　'+x.phase+'　·　'+x.kind))
+  let h=make('h2',''),link=make('a',x.title);link.href='../'+x.path;h.append(link);r.append(h)
+  r.append(make('p','支持或完成　'+x.yes));r.append(make('b','反例或未决　'+x.no))
+  if(x.change.ids.length){
+   let c=make('aside',x.change.text+'　')
+   for(let k of x.change.ids)c.append(button(k,()=>{clear();el('query').value=k;draw();el(k).scrollIntoView()}))
+   r.append(c)
+  }
+  let f=make('div','');for(let z of x.topics)f.append(button(z,()=>topic(z)));r.append(f)
+  list.append(r)
+ }
+}
+for(let q of ['履约与变通','辨认与自然度','顺序与随机性','跨事件认人','熟悉与安心'])el('chips').append(button(q,()=>topic(q)))
+for(let k of ['query','phase','topic','fix'])el(k).oninput=draw
+el('reset').onclick=()=>{clear();draw()}
+clear();draw()
+</script></html>
